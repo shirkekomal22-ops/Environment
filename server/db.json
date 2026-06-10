@@ -1,0 +1,147 @@
+{
+  "profile": {
+    "name": "Alex Green",
+    "points": 235,
+    "level": 1,
+    "streak": 1,
+    "baseline": 6636,
+    "breakdown": {
+      "Transportation": 1136,
+      "Energy": 3500,
+      "Diet": 800,
+      "Consumption": 1200
+    },
+    "currentEmissions": 6636,
+    "dailyTarget": 15,
+    "badges": [
+      "Eco Pioneer",
+      "Grid Saver"
+    ],
+    "quizAnswers": {
+      "name": "Alex Green",
+      "commuteDistance": 15,
+      "commuteMode": "gas",
+      "shortFlights": 1,
+      "longFlights": 0,
+      "houseSize": "medium",
+      "cleanEnergy": false,
+      "diet": "vegetarian",
+      "shopping": "moderate",
+      "recycling": "partial"
+    }
+  },
+  "logs": [
+    {
+      "id": "log-1781091228966",
+      "timestamp": "2026-06-10T11:33:48.961Z",
+      "type": "transport",
+      "text": "Commuted 15km in Electric Car",
+      "co2Saved": 1.95,
+      "co2Spent": 0.75,
+      "points": 35
+    },
+    {
+      "id": "log-1781091761199",
+      "timestamp": "2026-06-10T11:42:41.199Z",
+      "type": "challenge",
+      "text": "Completed Challenge: \"Switch to LED Bulbs\"",
+      "co2Saved": 15,
+      "co2Spent": 0,
+      "points": 50
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "title": "Switch to LED Bulbs",
+      "category": "Energy",
+      "co2Saved": 150,
+      "difficulty": "Easy",
+      "points": 50,
+      "claimed": true,
+      "icon": "Lightbulb"
+    },
+    {
+      "id": "rec-2",
+      "title": "Try Meatless Mondays",
+      "category": "Diet",
+      "co2Saved": 250,
+      "difficulty": "Easy",
+      "points": 100,
+      "claimed": false,
+      "icon": "Utensils"
+    },
+    {
+      "id": "rec-3",
+      "title": "Commute by Bike/Walk",
+      "category": "Transportation",
+      "co2Saved": 450,
+      "difficulty": "Medium",
+      "points": 200,
+      "claimed": false,
+      "icon": "Bike"
+    },
+    {
+      "id": "rec-4",
+      "title": "Cold Water Washing",
+      "category": "Energy",
+      "co2Saved": 80,
+      "difficulty": "Easy",
+      "points": 40,
+      "claimed": false,
+      "icon": "Droplets"
+    },
+    {
+      "id": "rec-5",
+      "title": "Install Smart Thermostat",
+      "category": "Energy",
+      "co2Saved": 320,
+      "difficulty": "Medium",
+      "points": 180,
+      "claimed": false,
+      "icon": "Thermometer"
+    },
+    {
+      "id": "rec-6",
+      "title": "Compost Organic Waste",
+      "category": "Consumption",
+      "co2Saved": 120,
+      "difficulty": "Medium",
+      "points": 80,
+      "claimed": false,
+      "icon": "Trash2"
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "name": "Elena Rostova",
+      "points": 2450,
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=60"
+    },
+    {
+      "rank": 2,
+      "name": "Marcus Green",
+      "points": 2180,
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=60"
+    },
+    {
+      "rank": 3,
+      "name": "Sarah Jenkins",
+      "points": 1950,
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=60"
+    },
+    {
+      "rank": 4,
+      "name": "Aiden Chen",
+      "points": 1240,
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=60"
+    },
+    {
+      "rank": 5,
+      "name": "You",
+      "points": 235,
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"
+    }
+  ]
+}
