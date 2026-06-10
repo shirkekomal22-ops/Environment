@@ -1,3 +1,102 @@
+# 🌱 EcoTrack AI
+
+EcoTrack AI is an AI-powered sustainability platform that helps users track, analyze, and reduce their carbon footprint through smart insights and eco-friendly recommendations.
+
+## 🚀 Features
+
+* 🌍 Carbon Footprint Calculator
+* 🤖 AI-Powered Sustainability Assistant
+* 📊 Interactive Dashboard & Analytics
+* 🎯 Personalized Eco Goals
+* 🏆 Gamification & Rewards System
+* 📈 Weekly & Monthly Reports
+* 🌙 Modern Responsive UI
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React.js / Vite
+* Tailwind CSS
+* Framer Motion
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB Atlas
+
+### AI Integration
+
+* Gemini API / OpenAI API
+
+### Deployment
+
+* Vercel
+
+---
+
+## 🔗 Live Demo
+
+https://eco-track-ai-beryl.vercel.app/
+
+---
+
+## 📸 Screenshots
+
+*Add screenshots here*
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/your-username/eco-track-ai.git
+cd eco-track-ai
+npm install
+npm run dev
+```
+
+---
+
+## 🌱 Problem Statement
+
+Design a solution that helps individuals understand, track, and reduce their carbon footprint through simple actions and personalized insights.
+
+---
+
+## 💡 Solution
+
+EcoTrack AI empowers users with AI-driven sustainability insights, carbon tracking analytics, and actionable eco-friendly recommendations to encourage greener lifestyles.
+
+---
+
+## 📈 Future Enhancements
+
+* IoT Device Integration
+* GPS-Based Carbon Tracking
+* AI Prediction System
+* Community Challenges
+* Carbon Offset Marketplace
+
+---
+
+## 👩‍💻 Author
+
+Komal Shirke
+
+GitHub: https://github.com/shirkekomal22-ops
+
+LinkedIn: https://www.linkedin.com/in/komal-shirke-611a87385/
+
+---
+
+⭐ If you like this project, give it a star on GitHub!
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
