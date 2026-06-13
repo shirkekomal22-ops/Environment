@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Leaf, ChevronRight, ChevronLeft, User, Car, Home, Utensils, Award } from 'lucide-react';
-
+const API_URL = import.meta.env.VITE_API_URL || '';
 export default function Calculator({ onComplete }) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -27,7 +27,7 @@ export default function Calculator({ onComplete }) {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/onboarding', {
+      const res = await fetch(`${API_URL}/api/onboarding`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -107,25 +107,25 @@ export default function Calculator({ onComplete }) {
           <div className="form-group">
             <label>Primary Mode of Transportation</label>
             <div className="options-grid">
-              <div 
+              <div
                 className={`option-card ${formData.commuteMode === 'gas' ? 'selected' : ''}`}
                 onClick={() => updateField('commuteMode', 'gas')}
               >
                 🚗 Petrol/Diesel Car
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.commuteMode === 'electric' ? 'selected' : ''}`}
                 onClick={() => updateField('commuteMode', 'electric')}
               >
                 🔌 Electric Car
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.commuteMode === 'transit' ? 'selected' : ''}`}
                 onClick={() => updateField('commuteMode', 'transit')}
               >
                 🚌 Public Transit
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.commuteMode === 'active' ? 'selected' : ''}`}
                 onClick={() => updateField('commuteMode', 'active')}
               >
@@ -172,19 +172,19 @@ export default function Calculator({ onComplete }) {
           <div className="form-group">
             <label>Household / Property Size</label>
             <div className="options-grid">
-              <div 
+              <div
                 className={`option-card ${formData.houseSize === 'small' ? 'selected' : ''}`}
                 onClick={() => updateField('houseSize', 'small')}
               >
                 🏢 Apartment / Small Home
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.houseSize === 'medium' ? 'selected' : ''}`}
                 onClick={() => updateField('houseSize', 'medium')}
               >
                 🏡 Medium Detached House
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.houseSize === 'large' ? 'selected' : ''}`}
                 onClick={() => updateField('houseSize', 'large')}
               >
@@ -196,13 +196,13 @@ export default function Calculator({ onComplete }) {
           <div className="form-group">
             <label>Do you source your electricity from a clean energy plan?</label>
             <div className="options-grid">
-              <div 
+              <div
                 className={`option-card ${formData.cleanEnergy === true ? 'selected' : ''}`}
                 onClick={() => updateField('cleanEnergy', true)}
               >
                 ☀️ Yes (Solar/Wind/Hydro)
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.cleanEnergy === false ? 'selected' : ''}`}
                 onClick={() => updateField('cleanEnergy', false)}
               >
@@ -226,35 +226,35 @@ export default function Calculator({ onComplete }) {
           <div className="form-group">
             <label>What best describes your average diet?</label>
             <div className="options-grid" style={{ gridTemplateColumns: '1fr' }}>
-              <div 
+              <div
                 className={`option-card ${formData.diet === 'meat-heavy' ? 'selected' : ''}`}
                 onClick={() => updateField('diet', 'meat-heavy')}
                 style={{ textAlign: 'left', padding: '1rem 1.5rem' }}
               >
                 🥩 <strong>Meat-heavy:</strong> Eat beef, pork, or poultry with almost every meal
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.diet === 'average' ? 'selected' : ''}`}
                 onClick={() => updateField('diet', 'average')}
                 style={{ textAlign: 'left', padding: '1rem 1.5rem' }}
               >
                 🍗 <strong>Average:</strong> Mixed diet, moderate meat consumption
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.diet === 'low-meat' ? 'selected' : ''}`}
                 onClick={() => updateField('diet', 'low-meat')}
                 style={{ textAlign: 'left', padding: '1rem 1.5rem' }}
               >
                 🐟 <strong>Low-meat / Flexitarian:</strong> Mostly vegetarian with occasional fish/poultry
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.diet === 'vegetarian' ? 'selected' : ''}`}
                 onClick={() => updateField('diet', 'vegetarian')}
                 style={{ textAlign: 'left', padding: '1rem 1.5rem' }}
               >
                 🧀 <strong>Vegetarian:</strong> No meat or seafood; eat dairy and eggs
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.diet === 'vegan' ? 'selected' : ''}`}
                 onClick={() => updateField('diet', 'vegan')}
                 style={{ textAlign: 'left', padding: '1rem 1.5rem' }}
@@ -267,19 +267,19 @@ export default function Calculator({ onComplete }) {
           <div className="form-group">
             <label>Recycling Habits</label>
             <div className="options-grid">
-              <div 
+              <div
                 className={`option-card ${formData.recycling === 'full' ? 'selected' : ''}`}
                 onClick={() => updateField('recycling', 'full')}
               >
                 ✅ Sort everything
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.recycling === 'partial' ? 'selected' : ''}`}
                 onClick={() => updateField('recycling', 'partial')}
               >
                 ⚠️ Sort plastics/paper
               </div>
-              <div 
+              <div
                 className={`option-card ${formData.recycling === 'none' ? 'selected' : ''}`}
                 onClick={() => updateField('recycling', 'none')}
               >

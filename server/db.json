@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Alex Green",
-    "points": 235,
-    "level": 1,
-    "streak": 1,
+    "points": 400,
+    "level": 2,
+    "streak": 2,
     "baseline": 6636,
     "breakdown": {
       "Transportation": 1136,
@@ -15,7 +15,8 @@
     "dailyTarget": 15,
     "badges": [
       "Eco Pioneer",
-      "Grid Saver"
+      "Grid Saver",
+      "Level 2 EcoStar"
     ],
     "quizAnswers": {
       "name": "Alex Green",
@@ -48,6 +49,24 @@
       "co2Saved": 15,
       "co2Spent": 0,
       "points": 50
+    },
+    {
+      "id": "log-1781361104463",
+      "timestamp": "2026-06-13T14:31:44.453Z",
+      "type": "transport",
+      "text": "Walked/Cycled 10km",
+      "co2Saved": 1.8,
+      "co2Spent": 0,
+      "points": 65
+    },
+    {
+      "id": "log-1781361210551",
+      "timestamp": "2026-06-13T14:33:30.551Z",
+      "type": "challenge",
+      "text": "Completed Challenge: \"Try Meatless Mondays\"",
+      "co2Saved": 25,
+      "co2Spent": 0,
+      "points": 100
     }
   ],
   "recommendations": [
@@ -68,7 +87,7 @@
       "co2Saved": 250,
       "difficulty": "Easy",
       "points": 100,
-      "claimed": false,
+      "claimed": true,
       "icon": "Utensils"
     },
     {
@@ -140,7 +159,7 @@
     {
       "rank": 5,
       "name": "You",
-      "points": 235,
+      "points": 400,
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"
     }
   ]

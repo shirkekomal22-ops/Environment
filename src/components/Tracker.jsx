@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Car, Utensils, Zap, Trash2, CheckCircle } from 'lucide-react';
-
+const API_URL = import.meta.env.VITE_API_URL || '';
 export default function Tracker({ onLogAdded }) {
   const [activeCategory, setActiveCategory] = useState('transport');
   const [submitting, setSubmitting] = useState(false);
@@ -9,11 +9,11 @@ export default function Tracker({ onLogAdded }) {
   // Form states
   const [transportMode, setTransportMode] = useState('gas');
   const [transportDistance, setTransportDistance] = useState('');
-  
+
   const [dietMeal, setDietMeal] = useState('vegan');
-  
+
   const [energyAction, setEnergyAction] = useState('thermostat');
-  
+
   const [consumptionAction, setConsumptionAction] = useState('recycled');
 
   const triggerSuccess = (message) => {
@@ -44,7 +44,7 @@ export default function Tracker({ onLogAdded }) {
     }
 
     try {
-      const res = await fetch('/api/logs', {
+      const res = await fetch(`${API_URL}/api/logs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -74,7 +74,7 @@ export default function Tracker({ onLogAdded }) {
   return (
     <div>
       <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Log Your Green Actions</h2>
-      
+
       {successMsg && (
         <div style={{
           display: 'flex',
@@ -96,7 +96,7 @@ export default function Tracker({ onLogAdded }) {
       <div className="tracker-container">
         {/* Category Side Selector */}
         <div className="tracker-categories">
-          <button 
+          <button
             className={`category-select-btn ${activeCategory === 'transport' ? 'active' : ''}`}
             onClick={() => setActiveCategory('transport')}
           >
@@ -109,7 +109,7 @@ export default function Tracker({ onLogAdded }) {
             </div>
           </button>
 
-          <button 
+          <button
             className={`category-select-btn ${activeCategory === 'diet' ? 'active' : ''}`}
             onClick={() => setActiveCategory('diet')}
           >
@@ -122,7 +122,7 @@ export default function Tracker({ onLogAdded }) {
             </div>
           </button>
 
-          <button 
+          <button
             className={`category-select-btn ${activeCategory === 'energy' ? 'active' : ''}`}
             onClick={() => setActiveCategory('energy')}
           >
@@ -135,7 +135,7 @@ export default function Tracker({ onLogAdded }) {
             </div>
           </button>
 
-          <button 
+          <button
             className={`category-select-btn ${activeCategory === 'consumption' ? 'active' : ''}`}
             onClick={() => setActiveCategory('consumption')}
           >
@@ -161,25 +161,25 @@ export default function Tracker({ onLogAdded }) {
                 <div className="form-group">
                   <label>Select Transportation Mode</label>
                   <div className="inline-radios">
-                    <div 
+                    <div
                       className={`radio-pill ${transportMode === 'gas' ? 'selected' : ''}`}
                       onClick={() => setTransportMode('gas')}
                     >
                       🚗 Gas Car
                     </div>
-                    <div 
+                    <div
                       className={`radio-pill ${transportMode === 'electric' ? 'selected' : ''}`}
                       onClick={() => setTransportMode('electric')}
                     >
                       🔌 Electric Car
                     </div>
-                    <div 
+                    <div
                       className={`radio-pill ${transportMode === 'transit' ? 'selected' : ''}`}
                       onClick={() => setTransportMode('transit')}
                     >
                       🚌 Bus/Train
                     </div>
-                    <div 
+                    <div
                       className={`radio-pill ${transportMode === 'active' ? 'selected' : ''}`}
                       onClick={() => setTransportMode('active')}
                     >
@@ -211,7 +211,7 @@ export default function Tracker({ onLogAdded }) {
                 <div className="form-group">
                   <label>What diet type fits your meal?</label>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    <div 
+                    <div
                       className={`option-card ${dietMeal === 'vegan' ? 'selected' : ''}`}
                       onClick={() => setDietMeal('vegan')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -222,7 +222,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${dietMeal === 'vegetarian' ? 'selected' : ''}`}
                       onClick={() => setDietMeal('vegetarian')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -233,7 +233,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${dietMeal === 'fish' ? 'selected' : ''}`}
                       onClick={() => setDietMeal('fish')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -244,7 +244,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${dietMeal === 'poultry' ? 'selected' : ''}`}
                       onClick={() => setDietMeal('poultry')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -255,7 +255,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${dietMeal === 'beef' ? 'selected' : ''}`}
                       onClick={() => setDietMeal('beef')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -279,7 +279,7 @@ export default function Tracker({ onLogAdded }) {
                 <div className="form-group">
                   <label>Select action performed</label>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    <div 
+                    <div
                       className={`option-card ${energyAction === 'thermostat' ? 'selected' : ''}`}
                       onClick={() => setEnergyAction('thermostat')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -290,7 +290,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${energyAction === 'cold_wash' ? 'selected' : ''}`}
                       onClick={() => setEnergyAction('cold_wash')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -301,7 +301,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${energyAction === 'air_dry' ? 'selected' : ''}`}
                       onClick={() => setEnergyAction('air_dry')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -312,7 +312,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${energyAction === 'standby' ? 'selected' : ''}`}
                       onClick={() => setEnergyAction('standby')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -336,7 +336,7 @@ export default function Tracker({ onLogAdded }) {
                 <div className="form-group">
                   <label>Select action performed</label>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    <div 
+                    <div
                       className={`option-card ${consumptionAction === 'recycled' ? 'selected' : ''}`}
                       onClick={() => setConsumptionAction('recycled')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -347,7 +347,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${consumptionAction === 'composted' ? 'selected' : ''}`}
                       onClick={() => setConsumptionAction('composted')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -358,7 +358,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${consumptionAction === 'reusable_bag' ? 'selected' : ''}`}
                       onClick={() => setConsumptionAction('reusable_bag')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -369,7 +369,7 @@ export default function Tracker({ onLogAdded }) {
                       </span>
                     </div>
 
-                    <div 
+                    <div
                       className={`option-card ${consumptionAction === 'secondhand' ? 'selected' : ''}`}
                       onClick={() => setConsumptionAction('secondhand')}
                       style={{ textAlign: 'left', padding: '1rem' }}
@@ -384,10 +384,10 @@ export default function Tracker({ onLogAdded }) {
               </div>
             )}
 
-            <button 
-              type="submit" 
-              className="btn btn-primary" 
-              style={{ width: '100%', marginTop: '1rem' }} 
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%', marginTop: '1rem' }}
               disabled={submitting}
             >
               {submitting ? 'Logging Action...' : 'Log Action & Accumulate Points'}

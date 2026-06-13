@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Sparkles, Loader } from 'lucide-react';
-
+const API_URL = import.meta.env.VITE_API_URL || '';
 export default function AICoach({ profile }) {
   const [messages, setMessages] = useState([
     {
@@ -39,7 +39,7 @@ What would you like to focus on today?
     setLoading(true);
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: query })
@@ -68,7 +68,7 @@ What would you like to focus on today?
       if (line.startsWith('## ')) {
         return <h4 key={idx} style={{ marginTop: '0.5rem', marginBottom: '0.5rem', fontSize: '1.25rem' }}>{line.replace('## ', '')}</h4>;
       }
-      
+
       // Bullets
       if (line.trim().startsWith('* ') || line.trim().startsWith('- ')) {
         const cleanText = line.replace(/^\s*[\*\-]\s+/, '');
@@ -93,41 +93,41 @@ What would you like to focus on today?
     // Parse bold (**text**) and code (`code`)
     const parts = [];
     let currentIdx = 0;
-    
+
     // Regex for both ** and `
     const regex = /(\*\*|`)(.*?)\1/g;
     let match;
-    
+
     while ((match = regex.exec(text)) !== null) {
       const matchIdx = match.index;
       // Text before match
       if (matchIdx > currentIdx) {
         parts.push(text.substring(currentIdx, matchIdx));
       }
-      
+
       const type = match[1];
       const content = match[2];
-      
+
       if (type === '**') {
         parts.push(<strong key={matchIdx} style={{ color: 'var(--primary)' }}>{content}</strong>);
       } else if (type === '`') {
-        parts.push(<code key={matchIdx} style={{ 
-          background: 'rgba(255,255,255,0.06)', 
-          padding: '0.15rem 0.35rem', 
+        parts.push(<code key={matchIdx} style={{
+          background: 'rgba(255,255,255,0.06)',
+          padding: '0.15rem 0.35rem',
           borderRadius: '4px',
           fontFamily: 'monospace',
           fontSize: '0.9em',
           color: '#E2E8F0'
         }}>{content}</code>);
       }
-      
+
       currentIdx = regex.lastIndex;
     }
-    
+
     if (currentIdx < text.length) {
       parts.push(text.substring(currentIdx));
     }
-    
+
     return parts.length > 0 ? parts : text;
   };
 
@@ -184,15 +184,15 @@ What would you like to focus on today?
           onKeyDown={(e) => e.key === 'Enter' && handleSend(inputVal)}
           disabled={loading}
         />
-        <button 
-          className="btn btn-primary" 
+        <button
+          className="btn btn-primary"
           onClick={() => handleSend(inputVal)}
           disabled={loading || !inputVal.trim()}
         >
           <Send size={16} />
         </button>
       </div>
-      
+
       {/* Keyframe inject for spinning loader icon */}
       <style>{`
         @keyframes spin {

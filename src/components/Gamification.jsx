@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle, Flame, Users, Calendar, Sparkles, Lightbulb, Bike, Droplets, Thermometer, Trash2, Utensils } from 'lucide-react';
-
+const API_URL = import.meta.env.VITE_API_URL || '';
 export default function Gamification({ profile, recommendations, leaderboard, onChallengeClaimed }) {
   const [claimingId, setClaimingId] = useState(null);
 
   const handleClaim = async (id) => {
     setClaimingId(id);
     try {
-      const res = await fetch('/api/recommendations/claim', {
+      const res = await fetch(`${API_URL}/api/recommendations/claim`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id })
@@ -87,17 +87,17 @@ export default function Gamification({ profile, recommendations, leaderboard, on
 
           <div className="leaderboard-list">
             {leaderboard.map((player) => (
-              <div 
-                key={player.name} 
+              <div
+                key={player.name}
                 className={`leaderboard-row ${player.name === 'You' ? 'highlight' : ''}`}
               >
                 <span className={`leaderboard-rank leaderboard-rank-${player.rank}`}>
                   #{player.rank}
                 </span>
-                <img 
-                  src={player.avatar} 
-                  alt={player.name} 
-                  className="leaderboard-player-avatar" 
+                <img
+                  src={player.avatar}
+                  alt={player.name}
+                  className="leaderboard-player-avatar"
                 />
                 <span className="leaderboard-player-name">
                   {player.name === 'You' ? `${profile?.name} (You)` : player.name}
@@ -124,8 +124,8 @@ export default function Gamification({ profile, recommendations, leaderboard, on
 
           <div className="challenges-list">
             {recommendations.map((challenge) => (
-              <div 
-                key={challenge.id} 
+              <div
+                key={challenge.id}
                 className={`challenge-item-card ${challenge.claimed ? 'claimed' : ''}`}
               >
                 <div className="challenge-left">
@@ -150,10 +150,10 @@ export default function Gamification({ profile, recommendations, leaderboard, on
 
                 <div>
                   {challenge.claimed ? (
-                    <span style={{ 
-                      display: 'flex', 
-                      alignItems: 'center', 
-                      gap: '0.35rem', 
+                    <span style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
                       color: 'var(--text-secondary)',
                       fontSize: '0.85rem',
                       fontWeight: 600
@@ -161,8 +161,8 @@ export default function Gamification({ profile, recommendations, leaderboard, on
                       <CheckCircle size={14} className="text-eco-green" /> Claimed
                     </span>
                   ) : (
-                    <button 
-                      className="btn btn-primary" 
+                    <button
+                      className="btn btn-primary"
                       style={{ padding: '0.5rem 0.85rem', fontSize: '0.8rem' }}
                       disabled={claimingId === challenge.id}
                       onClick={() => handleClaim(challenge.id)}
@@ -181,16 +181,16 @@ export default function Gamification({ profile, recommendations, leaderboard, on
           <h3 style={{ fontSize: '1.2rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Award size={20} className="text-blue" /> Achievement Badges
           </h3>
-          
+
           <div className="badges-grid">
             {allBadges.map((badge) => (
-              <div 
-                key={badge.name} 
+              <div
+                key={badge.name}
                 className="badge-item"
                 style={{ opacity: badge.unlocked ? 1 : 0.4 }}
               >
                 <div className="badge-icon-wrap" style={{
-                  background: badge.unlocked 
+                  background: badge.unlocked
                     ? 'linear-gradient(135deg, rgba(52, 199, 89, 0.2) 0%, rgba(52, 199, 89, 0.05) 100%)'
                     : 'rgba(255, 255, 255, 0.02)',
                   color: badge.unlocked ? 'var(--primary)' : 'var(--text-muted)'

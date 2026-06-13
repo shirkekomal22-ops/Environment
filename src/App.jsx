@@ -6,13 +6,14 @@ import Tracker from './components/Tracker';
 import AICoach from './components/AICoach';
 import Gamification from './components/Gamification';
 import './App.css';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export default function App() {
   const [profile, setProfile] = useState(null);
   const [recentLogs, setRecentLogs] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
   const [leaderboard, setLeaderboard] = useState([]);
-  
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +24,7 @@ export default function App() {
 
   const fetchProfile = async () => {
     try {
-      const res = await fetch('/api/profile');
+      const res = await fetch(`${API_URL}/api/profile`);
       const data = await res.json();
       if (data.profile) {
         setProfile(data.profile);
@@ -66,10 +67,10 @@ export default function App() {
       setRecentLogs([]);
       setRecommendations([]);
       setActiveTab('dashboard');
-      
+
       // Let's create an endpoint or just overwrite client-side profile to null by overriding onboarding quiz
       try {
-        await fetch('/api/onboarding', {
+        await fetch(`${API_URL}/api/onboarding`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: '', commuteDistance: 0, commuteMode: 'active', cleanEnergy: true, diet: 'vegan' })
@@ -170,15 +171,15 @@ export default function App() {
         </div>
 
         <nav className="nav-menu">
-          <button 
+          <button
             className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => setActiveTab('dashboard')}
           >
             <Activity className="nav-item-icon" />
             <span>Dashboard</span>
           </button>
-          
-          <button 
+
+          <button
             className={`nav-item ${activeTab === 'tracker' ? 'active' : ''}`}
             onClick={() => setActiveTab('tracker')}
           >
@@ -186,7 +187,7 @@ export default function App() {
             <span>Log Actions</span>
           </button>
 
-          <button 
+          <button
             className={`nav-item ${activeTab === 'aicoach' ? 'active' : ''}`}
             onClick={() => setActiveTab('aicoach')}
           >
@@ -194,7 +195,7 @@ export default function App() {
             <span>AI Eco-Coach</span>
           </button>
 
-          <button 
+          <button
             className={`nav-item ${activeTab === 'gamification' ? 'active' : ''}`}
             onClick={() => setActiveTab('gamification')}
           >
@@ -206,9 +207,9 @@ export default function App() {
         {/* User Card & Reset at bottom of sidebar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: 'auto' }}>
           <div className="user-status-card">
-            <img 
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" 
-              alt="Avatar" 
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"
+              alt="Avatar"
               className="user-avatar"
             />
             <div className="user-info-text">
@@ -216,9 +217,9 @@ export default function App() {
               <div className="user-level">Level {profile.level} EcoStar</div>
             </div>
           </div>
-          
-          <button 
-            className="btn btn-secondary" 
+
+          <button
+            className="btn btn-secondary"
             style={{ padding: '0.65rem', display: 'flex', gap: '0.5rem', justifyContent: 'center' }}
             onClick={handleReset}
           >
@@ -229,7 +230,7 @@ export default function App() {
 
       {/* 2. Bottom Navigation Bar (Mobile Only) */}
       <nav className="mobile-nav">
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
           onClick={() => setActiveTab('dashboard')}
         >
@@ -237,7 +238,7 @@ export default function App() {
           <span>Dashboard</span>
         </button>
 
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'tracker' ? 'active' : ''}`}
           onClick={() => setActiveTab('tracker')}
         >
@@ -245,7 +246,7 @@ export default function App() {
           <span>Tracker</span>
         </button>
 
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'aicoach' ? 'active' : ''}`}
           onClick={() => setActiveTab('aicoach')}
         >
@@ -253,7 +254,7 @@ export default function App() {
           <span>Eco-Coach</span>
         </button>
 
-        <button 
+        <button
           className={`mobile-nav-item ${activeTab === 'gamification' ? 'active' : ''}`}
           onClick={() => setActiveTab('gamification')}
         >
@@ -287,9 +288,9 @@ export default function App() {
         {/* Tab Routing Content Panels */}
         <div style={{ flex: 1 }}>
           {activeTab === 'dashboard' && (
-            <Dashboard 
-              profile={profile} 
-              recentLogs={recentLogs} 
+            <Dashboard
+              profile={profile}
+              recentLogs={recentLogs}
               recommendations={recommendations}
               setActiveTab={setActiveTab}
             />
@@ -304,9 +305,9 @@ export default function App() {
           )}
 
           {activeTab === 'gamification' && (
-            <Gamification 
-              profile={profile} 
-              recommendations={recommendations} 
+            <Gamification
+              profile={profile}
+              recommendations={recommendations}
               leaderboard={leaderboard}
               onChallengeClaimed={handleChallengeClaimed}
             />
