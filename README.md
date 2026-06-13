@@ -49,7 +49,20 @@ https://eco-track-ai-beryl.vercel.app/
 
 ## 📸 Screenshots
 
-*Add screenshots here*
+### 🌍 Home Page
+![Home Page](screenshots/HomePage1.png)
+![Home Page](screenshots/HomePage2.png)
+![Home Page](screenshots/HomePage3.png)
+![Home Page](screenshots/HomePage4.png)
+
+### 📊 Dashboard
+![Dashboard](screenshots/Dashboard(1).png)
+
+### 🧮 Carbon Calculator
+![Carbon Calculator](screenshots/Dashboard(2).png)
+
+### 🤖 AI Assistant
+![AI Assistant](screenshots/Dashboard(3).png)
 
 ---
 
